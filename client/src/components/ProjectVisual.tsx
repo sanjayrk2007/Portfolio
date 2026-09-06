@@ -1,5 +1,5 @@
-// STYLE NOTE: Editorial Systems — deterministic technical artifacts with clean architecture diagrams, vector data flows, and precise annotations.
-import { ArrowRight, ArrowUpRight, CheckCircle2, Database, Eye, FileText, GitBranch, KeyRound, Lock, Shield, ShieldAlert, Sliders, Sparkles, UserCheck, Users } from "lucide-react";
+// STYLE NOTE: Editorial Systems — deterministic technical artifacts with Cobalt Blue build paths and Restrained Orange signals.
+import { ArrowRight, ArrowUpRight, CheckCircle2, Database, Eye, FileText, KeyRound, Lock, Shield, ShieldAlert, Sliders, Sparkles, UserCheck, Users } from "lucide-react";
 
 type ProjectVisualProps = {
   kind: "cord" | "sdfl" | "matching" | "concord";
@@ -57,7 +57,6 @@ export function ProjectVisual({ kind, compact = false }: ProjectVisualProps) {
             </div>
 
             <div className="diag-connector" aria-hidden="true">
-              <span className="diag-line" />
               <ArrowRight size={13} className="diag-arrow-icon" />
             </div>
 
@@ -69,11 +68,10 @@ export function ProjectVisual({ kind, compact = false }: ProjectVisualProps) {
             </div>
 
             <div className="diag-connector" aria-hidden="true">
-              <span className="diag-line" />
               <ArrowRight size={13} className="diag-arrow-icon" />
             </div>
 
-            {/* Core DRPNet Backbone Node */}
+            {/* Core DRPNet Backbone Node (Cobalt Accent) */}
             <div className="diag-node diag-core active">
               <div className="diag-badge-accent"><Sparkles size={12} /> CORE BACKBONE</div>
               <b>DRPNet Backbone</b>
@@ -85,7 +83,6 @@ export function ProjectVisual({ kind, compact = false }: ProjectVisualProps) {
             </div>
 
             <div className="diag-connector" aria-hidden="true">
-              <span className="diag-line" />
               <ArrowRight size={13} className="diag-arrow-icon" />
             </div>
 
@@ -94,6 +91,7 @@ export function ProjectVisual({ kind, compact = false }: ProjectVisualProps) {
               <div className="diag-badge"><CheckCircle2 size={12} /> OUTPUT</div>
               <b>KL Grade 0–4</b>
               <small>Probability dist.</small>
+              <span className="expiry-tag">Ablation signal</span>
             </div>
           </div>
 
@@ -114,7 +112,7 @@ export function ProjectVisual({ kind, compact = false }: ProjectVisualProps) {
           <div className="diagram-flow">
             {/* Client Nodes Stack */}
             <div className="diag-node client-node-group">
-              <div className="diag-badge"><Users size={12} /> HOSPITAL CLIENTS</div>
+              <div className="diag-badge"><Users size={12} /> CLIENT NODES</div>
               <div className="client-mini-cards">
                 <span className="client-pill">Hospital A</span>
                 <span className="client-pill">Hospital B</span>
@@ -124,24 +122,22 @@ export function ProjectVisual({ kind, compact = false }: ProjectVisualProps) {
             </div>
 
             <div className="diag-connector" aria-hidden="true">
-              <span className="diag-line" />
               <ArrowRight size={13} className="diag-arrow-icon" />
             </div>
 
-            {/* Encrypted Transport Node */}
+            {/* Encrypted Transport Node (Orange Signal on Expiry) */}
             <div className="diag-node diag-security">
-              <div className="diag-badge"><KeyRound size={12} /> EPHEMERAL KEYS</div>
-              <b>AES-GCM Window</b>
+              <div className="diag-badge-orange"><KeyRound size={12} /> TIME WINDOW</div>
+              <b>AES-GCM Keys</b>
               <small>Timestamp bounded</small>
               <span className="expiry-tag">Late updates rejected</span>
             </div>
 
             <div className="diag-connector" aria-hidden="true">
-              <span className="diag-line" />
               <ArrowRight size={13} className="diag-arrow-icon" />
             </div>
 
-            {/* Server Aggregation & Destruction Node */}
+            {/* Server Aggregation Node (Cobalt Accent) */}
             <div className="diag-node diag-core active">
               <div className="diag-badge-accent"><Lock size={12} /> AGGREGATOR</div>
               <b>Secure Aggregation</b>
@@ -153,7 +149,6 @@ export function ProjectVisual({ kind, compact = false }: ProjectVisualProps) {
             </div>
 
             <div className="diag-connector" aria-hidden="true">
-              <span className="diag-line" />
               <ArrowRight size={13} className="diag-arrow-icon" />
             </div>
 
@@ -188,13 +183,12 @@ export function ProjectVisual({ kind, compact = false }: ProjectVisualProps) {
             </div>
 
             <div className="diag-connector" aria-hidden="true">
-              <span className="diag-line" />
               <ArrowRight size={13} className="diag-arrow-icon" />
             </div>
 
             {/* Vision Metadata & Embedding Node */}
             <div className="diag-node">
-              <div className="diag-badge"><Sparkles size={12} /> GEMINI VISION</div>
+              <div className="diag-badge-accent"><Sparkles size={12} /> GEMINI VISION</div>
               <b>Vector Indexing</b>
               <small>768-dim normalized</small>
               <div className="vector-meter" aria-hidden="true">
@@ -203,25 +197,23 @@ export function ProjectVisual({ kind, compact = false }: ProjectVisualProps) {
             </div>
 
             <div className="diag-connector" aria-hidden="true">
-              <span className="diag-line" />
               <ArrowRight size={13} className="diag-arrow-icon" />
             </div>
 
             {/* pgvector Search */}
             <div className="diag-node">
-              <div className="diag-badge"><Database size={12} /> PGVECTOR</div>
+              <div className="diag-badge-accent"><Database size={12} /> PGVECTOR</div>
               <b>Cosine Rank</b>
               <small>Fast candidate search</small>
             </div>
 
             <div className="diag-connector" aria-hidden="true">
-              <span className="diag-line" />
               <ArrowRight size={13} className="diag-arrow-icon" />
             </div>
 
-            {/* MismatchGuard Node */}
+            {/* MismatchGuard Node (Orange Signal Filter) */}
             <div className="diag-node diag-core active">
-              <div className="diag-badge-accent"><ShieldAlert size={12} /> SAFETY FILTER</div>
+              <div className="diag-badge-orange"><ShieldAlert size={12} /> SAFETY FILTER</div>
               <b>MismatchGuard</b>
               <small>4 deterministic rules</small>
               <div className="diag-sub-features">
@@ -254,13 +246,12 @@ export function ProjectVisual({ kind, compact = false }: ProjectVisualProps) {
             </div>
 
             <div className="diag-connector" aria-hidden="true">
-              <span className="diag-line" />
               <ArrowRight size={13} className="diag-arrow-icon" />
             </div>
 
-            {/* Threshold Escalation Node */}
+            {/* Threshold Escalation Node (Orange Signal on Threshold Check) */}
             <div className="diag-node diag-core active">
-              <div className="diag-badge-accent"><Sliders size={12} /> RULE ENGINE</div>
+              <div className="diag-badge-orange"><Sliders size={12} /> RULE ENGINE</div>
               <b>$50,000 Threshold</b>
               <small>Automatic escalation</small>
               <div className="diag-sub-features">
@@ -270,20 +261,18 @@ export function ProjectVisual({ kind, compact = false }: ProjectVisualProps) {
             </div>
 
             <div className="diag-connector" aria-hidden="true">
-              <span className="diag-line" />
               <ArrowRight size={13} className="diag-arrow-icon" />
             </div>
 
-            {/* Sequential Review Node */}
+            {/* Sequential Review Node (Cobalt Accent) */}
             <div className="diag-node">
-              <div className="diag-badge"><UserCheck size={12} /> STEP 02</div>
+              <div className="diag-badge-accent"><UserCheck size={12} /> STEP 02</div>
               <b>Dual Approvers</b>
               <small>Same-approver guard</small>
-              <span className="expiry-tag">Sequence strictly locked</span>
+              <span className="expiry-tag">Sequence locked</span>
             </div>
 
             <div className="diag-connector" aria-hidden="true">
-              <span className="diag-line" />
               <ArrowRight size={13} className="diag-arrow-icon" />
             </div>
 

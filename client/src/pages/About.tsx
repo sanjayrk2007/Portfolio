@@ -1,7 +1,7 @@
 // STYLE NOTE: Editorial Systems — the about page is personal through process and evidence, not a generic résumé list.
 import { SiteHeader } from "@/components/SiteHeader";
 import { usePageMeta } from "@/hooks/usePageMeta";
-import { ArrowUpRight, CheckCircle2, Code2, Cpu, Database, Eye, Layers, Lock, ShieldCheck, Terminal, Workflow } from "lucide-react";
+import { ArrowUpRight, Cpu, Database, Lock, Workflow } from "lucide-react";
 import { Link } from "wouter";
 
 export default function About() {
@@ -50,7 +50,7 @@ export default function About() {
               </p>
             </section>
 
-            {/* PROCESS PROGRESSION */}
+            {/* PROCESS PROGRESSION WITH SEMANTIC COBALT / ORANGE SIGNALS */}
             <div className="process-line" aria-label="Development lifecycle stages">
               <div className="process-step">
                 <b>01</b>
@@ -67,14 +67,14 @@ export default function About() {
                 <span>Build</span>
                 <small>Unified backbone</small>
               </div>
-              <div className="process-step">
+              <div className="process-step step-break">
                 <b>04</b>
-                <span>Break</span>
+                <span className="highlight-orange">Break</span>
                 <small>Edge cases & noise</small>
               </div>
-              <div className="process-step">
+              <div className="process-step step-eval">
                 <b>05</b>
-                <span>Evaluate</span>
+                <span className="highlight-orange">Evaluate</span>
                 <small>Ablations & metrics</small>
               </div>
               <div className="process-step">

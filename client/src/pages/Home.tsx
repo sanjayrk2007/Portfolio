@@ -1,10 +1,10 @@
-// STYLE NOTE: Editorial Systems — proof-first homepage with alternating project evidence bands.
+// STYLE NOTE: Editorial Systems — proof-first homepage with Warm Ivory + Cobalt + Restrained Orange palette.
 import { AskPanel } from "@/components/AskPanel";
 import { ProjectVisual } from "@/components/ProjectVisual";
 import { SiteHeader } from "@/components/SiteHeader";
 import { usePageMeta } from "@/hooks/usePageMeta";
 import { otherWork, projects } from "@/lib/projects";
-import { ArrowDownRight, ArrowUpRight, Github, Linkedin, Sparkles } from "lucide-react";
+import { ArrowDownRight, ArrowUpRight, Github, Linkedin } from "lucide-react";
 import { Link } from "wouter";
 
 export default function Home() {
@@ -63,13 +63,13 @@ export default function Home() {
               <div className="loop-step">
                 <span className="loop-num">02</span>
                 <b>Experiment</b>
-                <small>Ablations & configurations</small>
+                <small>Ablations & configs</small>
               </div>
               <div className="loop-connector">↓</div>
-              <div className="loop-step active-loop">
+              <div className="loop-step active-eval">
                 <span className="loop-num">03</span>
                 <b>Evaluate</b>
-                <small>Failure modes & metrics</small>
+                <span className="eval-signal-tag">Iteration signal</span>
               </div>
               <div className="loop-connector">↓</div>
               <div className="loop-step">
@@ -215,7 +215,7 @@ export default function Home() {
           </div>
           <div className="about-band-content">
             <h2 className="process-headline">
-              Understand → Explore → Build → Break → Evaluate → Improve → Ship.
+              Understand → Explore → Build → <span className="highlight-orange">Break</span> → <span className="highlight-orange">Evaluate</span> → Improve → Ship.
             </h2>
             <p>
               I started by learning through smaller predictive systems and interfaces. The work has gradually moved

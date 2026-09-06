@@ -1,4 +1,4 @@
-/* STYLE NOTE: Editorial Systems — cool paper white, charcoal ink, muted slate blue, thin technical borders, and restrained motion. */
+/* STYLE NOTE: Editorial Engineering Systems — Warm Ivory, Near-Black, Cobalt Blue signature, and Restrained Orange signals. */
 @import "tailwindcss";
 @import "tw-animate-css";
 
@@ -24,46 +24,60 @@
 }
 
 :root {
-  --background: #f5f6f3;
-  --foreground: #1c2124;
-  --card: #eaede8;
-  --card-foreground: #1c2124;
-  --primary: #466580;
-  --primary-foreground: #f5f6f3;
-  --muted: #e2e6e1;
-  --muted-foreground: #5e686e;
-  --accent: #dbe4eb;
-  --accent-foreground: #1c2124;
-  --border: #c6cdcb;
-  --ring: #466580;
-  --paper: #fafbf9;
-  --ink: #1c2124;
-  --line: #c6cdcb;
-  --blue: #3d5d77;
-  --blue-light: #e6eef5;
+  /* Warm Ivory + Cobalt + Restrained Orange Palette (Light Mode) */
+  --background: #FAF8F3;
+  --foreground: #15191E;
+  --card: #F1EEE7;
+  --card-foreground: #15191E;
+  --primary: #2457D6;
+  --primary-foreground: #FAF8F3;
+  --muted: #F1EEE7;
+  --muted-foreground: #5C646D;
+  --accent: #E9EFFB;
+  --accent-foreground: #15191E;
+  --border: #D9D7D0;
+  --ring: #2457D6;
+  --paper: #FFFFFF;
+  --paper-warm: #FAF8F3;
+  --ink: #15191E;
+  --line: #D9D7D0;
+  --blue: #2457D6;
+  --blue-hover: #1B48B8;
+  --blue-light: #E9EFFB;
+  --orange: #F97316;
+  --orange-light: #FFF7ED;
+  --orange-border: #FDBA74;
+  --orange-text: #C2410C;
   --display: "Satoshi", "Aptos Display", Aptos, -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif;
   --body: "Aptos", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
   --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
 }
 
 .dark {
-  --background: #14181a;
-  --foreground: #eef1ee;
-  --card: #1c2225;
-  --card-foreground: #eef1ee;
-  --primary: #8faec5;
-  --primary-foreground: #14181a;
-  --muted: #242c30;
-  --muted-foreground: #9ca8ac;
-  --accent: #23313a;
-  --accent-foreground: #eef1ee;
-  --border: #313c40;
-  --ring: #8faec5;
-  --paper: #181e21;
-  --ink: #eef1ee;
-  --line: #313c40;
-  --blue: #8faec5;
-  --blue-light: #1e2c36;
+  /* Dark Mode Revision */
+  --background: #0C0E12;
+  --foreground: #F5F3ED;
+  --card: #1B1A17;
+  --card-foreground: #F5F3ED;
+  --primary: #4F7FF7;
+  --primary-foreground: #0C0E12;
+  --muted: #1B1A17;
+  --muted-foreground: #9DA7B2;
+  --accent: #172033;
+  --accent-foreground: #F5F3ED;
+  --border: #30333A;
+  --ring: #4F7FF7;
+  --paper: #14171D;
+  --paper-warm: #1B1A17;
+  --ink: #F5F3ED;
+  --line: #30333A;
+  --blue: #4F7FF7;
+  --blue-hover: #6B93F9;
+  --blue-light: #172033;
+  --orange: #FB923C;
+  --orange-light: #2D1C13;
+  --orange-border: #7C3512;
+  --orange-text: #FDBA74;
 }
 
 @layer base {
@@ -139,10 +153,12 @@
   place-items: center;
   width: 26px;
   height: 26px;
-  border: 1px solid var(--blue);
+  border: 1.5px solid var(--blue);
   color: var(--blue);
   font-size: 16px;
+  font-weight: 600;
   line-height: 1;
+  background: var(--blue-light);
 }
 
 .site-nav {
@@ -193,6 +209,7 @@
 .theme-toggle:hover {
   background: var(--accent);
   border-color: var(--blue);
+  color: var(--blue);
 }
 
 .menu-toggle {
@@ -235,7 +252,7 @@
   align-items: center;
   justify-content: center;
   gap: 9px;
-  padding: 12px 18px;
+  padding: 12px 20px;
   font-size: 13px;
   font-weight: 500;
   border: 1px solid var(--blue);
@@ -247,11 +264,12 @@
 .button-primary {
   background: var(--blue);
   color: var(--primary-foreground);
+  border-color: var(--blue);
 }
 
 .button-primary:hover {
-  background: transparent;
-  color: var(--blue);
+  background: var(--blue-hover);
+  color: var(--primary-foreground);
 }
 
 .button-outline {
@@ -300,13 +318,45 @@
   margin-top: 5px;
 }
 
+/* Semantic Signal Elements (Orange used strictly as signal/exception/break/eval) */
+.signal-dot-orange {
+  width: 7px;
+  height: 7px;
+  background: var(--orange);
+  border-radius: 50%;
+  display: inline-block;
+}
+
+.highlight-orange {
+  color: var(--orange-text);
+  font-weight: 600;
+}
+
+.highlight-cobalt {
+  color: var(--blue);
+  font-weight: 600;
+}
+
+.signal-badge-orange {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font: 600 8px var(--mono);
+  color: var(--orange-text);
+  background: var(--orange-light);
+  border: 1px solid var(--orange-border);
+  padding: 1px 6px;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
 /* HERO SECTION */
 .hero {
   display: grid;
   grid-template-columns: minmax(0, 1.2fr) minmax(320px, 0.8fr);
   gap: 80px;
-  padding-top: 60px;
-  padding-bottom: 70px;
+  padding-top: 55px;
+  padding-bottom: 65px;
   align-items: center;
 }
 
@@ -315,6 +365,7 @@
   letter-spacing: -0.065em;
   max-width: 780px;
   margin: 0;
+  color: var(--foreground);
 }
 
 .hero h1 span,
@@ -383,7 +434,7 @@ h3 em {
   gap: 12px;
   padding: 9px 12px;
   border: 1px solid var(--line);
-  background: color-mix(in srgb, var(--paper) 95%, transparent);
+  background: var(--card);
   transition: border-color 0.18s ease;
 }
 
@@ -405,6 +456,23 @@ h3 em {
   margin-left: auto;
   color: var(--muted-foreground);
   font-size: 11px;
+}
+
+.loop-step.active-eval {
+  border-color: var(--blue);
+  background: var(--accent);
+}
+
+.eval-signal-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font: 600 8px var(--mono);
+  color: var(--orange-text);
+  background: var(--orange-light);
+  border: 1px solid var(--orange-border);
+  padding: 1px 5px;
+  margin-left: auto;
 }
 
 .loop-connector {
@@ -440,6 +508,7 @@ h3 em {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
   gap: 20px;
+  background: var(--paper-warm);
 }
 
 .proof-strip div {
@@ -453,7 +522,7 @@ h3 em {
 }
 
 .proof-number {
-  color: var(--foreground);
+  color: var(--blue);
   font: 500 28px var(--display);
   letter-spacing: -0.04em;
 }
@@ -632,9 +701,9 @@ h3 em {
 .diag-node {
   flex: 1 1 85px;
   min-width: 80px;
-  min-height: 90px;
+  min-height: 92px;
   border: 1px solid var(--line);
-  background: color-mix(in srgb, var(--paper) 95%, transparent);
+  background: var(--card);
   padding: 9px;
   display: flex;
   flex-direction: column;
@@ -646,6 +715,11 @@ h3 em {
 .diag-node.diag-core {
   border-color: var(--blue);
   background: var(--accent);
+}
+
+.diag-node.diag-signal {
+  border-color: var(--orange-border);
+  background: var(--orange-light);
 }
 
 .diag-badge {
@@ -664,6 +738,16 @@ h3 em {
   gap: 4px;
   font: 600 8px var(--mono);
   color: var(--blue);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.diag-badge-orange {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font: 600 8px var(--mono);
+  color: var(--orange-text);
   text-transform: uppercase;
   letter-spacing: 0.05em;
 }
@@ -713,9 +797,14 @@ h3 em {
 }
 
 .expiry-tag {
-  display: inline-block;
-  font: 8px var(--mono);
-  color: var(--blue);
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  font: 600 8px var(--mono);
+  color: var(--orange-text);
+  background: var(--orange-light);
+  border: 1px solid var(--orange-border);
+  padding: 1px 4px;
   margin-top: 4px;
 }
 
@@ -729,14 +818,14 @@ h3 em {
 .vector-meter span {
   flex: 1;
   background: var(--blue);
-  opacity: 0.7;
+  opacity: 0.8;
 }
 
 .diag-connector {
   display: flex;
   align-items: center;
   color: var(--blue);
-  opacity: 0.6;
+  opacity: 0.7;
 }
 
 .diagram-footer {
@@ -810,7 +899,7 @@ h3 em {
 
 .other-num {
   font: 600 11px var(--mono);
-  color: var(--muted-foreground);
+  color: var(--blue);
 }
 
 .other-content strong {
@@ -939,6 +1028,11 @@ h3 em {
   color: var(--muted-foreground);
 }
 
+.process-step.step-break b,
+.process-step.step-eval b {
+  color: var(--orange-text);
+}
+
 .about-toolkit-section {
   border-top: 1px solid var(--line);
   padding-top: 24px;
@@ -956,6 +1050,11 @@ h3 em {
   border: 1px solid var(--line);
   background: var(--paper);
   padding: 16px;
+  transition: border-color 0.18s ease;
+}
+
+.toolkit-card:hover {
+  border-color: var(--blue);
 }
 
 .toolkit-head {
@@ -1191,7 +1290,7 @@ h3 em {
   display: inline-flex;
   align-items: center;
   gap: 8px;
-  padding: 8px 12px;
+  padding: 8px 14px;
   border: 1px solid var(--blue);
   background: transparent;
   color: var(--blue);
@@ -1373,6 +1472,7 @@ h3 em {
   gap: 40px;
   position: relative;
   margin-top: auto;
+  background: var(--paper-warm);
 }
 
 .footer-subtext {
