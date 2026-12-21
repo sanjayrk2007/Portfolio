@@ -22,11 +22,9 @@ Sanjay Aanand:
 - Profiles: GitHub (https://github.com/sanjayrk2007), LinkedIn (https://www.linkedin.com/in/sanjay-rk-979613241/).
 
 Projects (01–04 Featured):
-1. CoRD-Net (AI Research Engineering):
-   - Knee osteoarthritis grading on the KL 0–4 scale using OAI dataset.
-   - 8 cumulative ablation experiments (E1–E8) share a single DRPNet backbone (ConvNeXt-tiny) toggled via configuration flags.
-   - Features auto-localization (STN), dual-intensity prep, prototype alignment, relational tokens.
-   - Evaluated on Accuracy, Quadratic Weighted Kappa, and MAE. E1–E2 complete; later stages under active investigation. Ongoing research system.
+1. AirRecover-AI (Applied ML & Optimization):
+   - Airline disruption recovery simulator with ML risk scoring, mixed-integer optimization, and independent validation.
+   - Local demonstration uses 16 synthetic flights and four aircraft. Optional local Qwen drafts scenarios and explains computed plans.
 
 2. SDFL (Privacy-Preserving Machine Learning):
    - Self-Destructing Federated Learning for colorectal polyp segmentation (ResUNet++ on Kvasir-SEG).
@@ -34,18 +32,16 @@ Projects (01–04 Featured):
    - 8-stage ablation (E1–E8). 5 automated security tests verifying key zeroing and late timestamp rejection.
    - Explicit threat boundary: does not protect against active runtime memory compromise while keys are live.
 
-3. AI Image Understanding & Content Matching Engine (Applied AI Infrastructure):
-   - Fast semantic image/post matching with FastAPI, PostgreSQL/pgvector, Redis/ARQ, and Gemini multimodal vision.
-   - 768-dim normalized embeddings, fast cosine similarity, and an ordered 4-rule MismatchGuard (confidence, similarity, category, conflicting attributes).
-   - Test fixture reports 100% top-1/top-3 and guard rejection (explicitly qualified as a deterministic test fixture, not a production accuracy claim).
+3. CancelFill (Full-Stack Software Engineering):
+   - FastAPI, PostgreSQL, and React appointment waitlist with time-limited offers and automatic expiry.
+   - Uses transactions, row locks, and explicit state transitions. PostgreSQL tests cover booking and offer races.
 
-4. Concord Approval System (Full-Stack Workflow Systems):
-   - Enterprise approval platform with threshold escalation above $50,000 to two sequential approvals.
-   - Same-approver prevention, append-only immutable PostgreSQL audit records, live /health endpoint, 13 CI tests in GitHub Actions.
-   - Auth uses simulated X-User-Id for testing/demoing roles.
+4. MorningDrop (AI Workflow Automation):
+   - LangGraph newsletter workflow with RSS curation, fuzzy deduplication, optional draft review, and scheduled HTML email delivery.
+   - Ran daily for several months before being paused due to API limits. One DeepEval case checks faithfulness and tone on a mocked story.
 
 Other Work (05–08):
-5. MorningDrop: LangGraph news curation, fuzzy cross-deduplication, human review, scheduled delivery.
+5. Concord: Role-based approval routing with threshold escalation and an append-only audit log.
 6. ChurnShield AI: Customer churn prediction with feature engineering, model comparison, FastAPI backend.
 7. PackRight: Weather-aware packing and itinerary generator with live APIs.
 8. Mobile Price Prediction: Resale price regression with manual gradient descent and scikit-learn.

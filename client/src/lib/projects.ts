@@ -1,5 +1,5 @@
 // STYLE NOTE: Editorial Systems — project content is evidence-first, concise, and repository-grounded.
-// Every factual claim below was checked against the referenced GitHub repositories.
+// Implementation details are grounded in the referenced repositories.
 // Conservative wording: fixtures, ablation stages, and ongoing investigations are explicitly labeled.
 
 export type ProjectSection = {
@@ -18,52 +18,42 @@ export type Project = {
   technologies: string[];
   evidence: string;
   github: string;
-  visual: "cord" | "sdfl" | "matching" | "concord";
+  visual: "airrecover" | "sdfl" | "cancelfill" | "morningdrop";
   sections: ProjectSection[];
 };
 
 export const projects: Project[] = [
   {
-    slug: "cord-net",
+    slug: "airrecover-ai",
     number: "01",
-    title: "CoRD-Net",
-    category: "AI research engineering",
-    short: "Automated knee osteoarthritis grading built as a config-driven research system on the KL 0–4 scale.",
-    description: "CoRD-Net (Differential Relational Prototype Network) is an ongoing research codebase for automated knee osteoarthritis grading using the OAI dataset. Eight cumulative ablation experiments share a single DRPNet backbone whose stages are activated by configuration flags.",
-    technologies: ["Python / PyTorch", "DRPNet + ConvNeXt-tiny", "OAI dataset", "KL 0–4 grading", "Ablation experiments"],
-    evidence: "The repository defines eight cumulative experiment configurations (E1–E8) around a shared DRPNet backbone, with evaluation entry points reporting accuracy, quadratic weighted kappa, and MAE. The experiment guide records E1–E2 as complete and later stages as configured and under active investigation.",
-    github: "https://github.com/sanjayrk2007/CoRD-Net-dev",
-    visual: "cord",
+    title: "AirRecover-AI",
+    category: "Applied ML & optimization",
+    short: "An airline disruption recovery simulator that turns departure delays into validated aircraft recovery plans.",
+    description: "AirRecover-AI combines disruption risk scoring with mixed-integer optimization. An operations dashboard lets users configure a delay, compare recovery outcomes, and inspect aircraft assignments, cancellations, and costs.",
+    technologies: ["Python", "PuLP / CBC", "Mixed-integer optimization", "Qwen / Ollama", "JavaScript"],
+    evidence: "The local demo models 16 synthetic flights and four aircraft. The backend checks constraints and independently recomputes the objective before returning a successful plan.",
+    github: "https://github.com/sanjayrk2007/AirRecover-AI",
+    visual: "airrecover",
     sections: [
       {
         label: "Problem",
-        heading: "The problem",
-        body: "Knee osteoarthritis grading requires more than an isolated model definition — it needs an inspectable training, evaluation, and experiment loop that tracks architectural components and their exact contribution to grading performance on the Kellgren-Lawrence (KL 0–4) scale.",
+        heading: "Recovering from a disruption",
+        body: "A departure delay can ripple through the aircraft schedule. The recovery workflow weighs the costs of delays and cancellations while respecting operational constraints.",
       },
       {
         label: "Approach",
-        heading: "Approach",
-        body: "Eight cumulative experiments (E1–E8) share one DRPNet model with a single ConvNeXt-tiny backbone. Stages such as auto-localization (STN), dual-intensity preprocessing, compartment branches, soft ROI reweighting, prototype-guided refinement, relational token coupling, and auxiliary prediction heads are toggled via typed configuration flags rather than maintained as separate diverging forks.",
+        heading: "From scenario to recovery plan",
+        body: "Disruption models estimate risk. The mixed-integer solver uses scenario inputs to choose aircraft assignments and cancellations. The console shows the resulting schedule and cost breakdown.",
       },
       {
         label: "Decisions",
-        heading: "Research & engineering decisions",
-        body: "A single backbone architecture avoids duplicate weights. Config-driven hyperparameters isolate changes per experiment. Prototype encapsulation ensures exponential moving average (EMA) updates pass through the model abstraction rather than trainer clutter. A standalone ablation integrity checker verifies module flags, tensor outputs, gradients, and parameter counts without requiring dataset loading.",
-      },
-      {
-        label: "What broke",
-        heading: "What broke / active friction",
-        body: "The experiment guide documents real friction: E1–E2 (baseline backbone and localization) are marked complete, while subsequent stages are configured and under active investigation. Checkpointing saves optimizer, scheduler, and epoch state so that later runs resume directly from verified weights rather than starting over.",
+        heading: "Scenario confirmation and plan validation",
+        body: "An optional local Qwen assistant drafts scenarios for user confirmation and explains computed results. An independent validation step checks the plan and recomputes its objective.",
       },
       {
         label: "Evidence",
-        heading: "Evidence & evaluation tooling",
-        body: "The evaluation pipeline computes accuracy, quadratic weighted kappa, and mean absolute error (MAE), and prediction emits per-grade calibrated confidence distributions. Because this is an ongoing research system, the portfolio highlights the verifiable experiment architecture and validation tooling rather than claiming finalized benchmarks.",
-      },
-      {
-        label: "What changed",
-        heading: "What changed & next steps",
-        body: "Iterating on the ablation framework made modularity the core asset: each new mechanism can be tested in isolation. Next steps are executing the full E1–E8 sequence across the OAI dataset partitions and extracting comparative ablation metrics directly through the unified evaluation suite.",
+        heading: "Reproducible synthetic demo",
+        body: "The repository documents how to run the dashboard and solver locally against a one-day synthetic schedule of 16 flights and four aircraft.",
       },
     ],
   },
@@ -112,90 +102,70 @@ export const projects: Project[] = [
     ],
   },
   {
-    slug: "ai-image-understanding",
+    slug: "cancelfill",
     number: "03",
-    title: "AI Image Understanding",
-    category: "Applied AI infrastructure",
-    short: "A semantic matching engine that pairs editorial content with contextually relevant images.",
-    description: "An AI-powered backend that matches blog posts with contextually relevant images through multimodal vision analysis, normalized embeddings, pgvector cosine search, and an ordered four-rule MismatchGuard that rejects misleading pairings.",
-    technologies: ["FastAPI", "PostgreSQL + pgvector", "Gemini (vision + embeddings)", "ARQ / Redis", "Pydantic"],
-    evidence: "The repository reports a curated demo fixture with 100% top-1, top-3, and guard-rejection results, explicitly qualified in repository documentation as fixture verification results rather than production accuracy claims.",
-    github: "https://github.com/sanjayrk2007/backend_auth/tree/capstone",
-    visual: "matching",
+    title: "CancelFill",
+    category: "Full-stack software engineering",
+    short: "An appointment waitlist that automatically reoffers cancelled slots through time-limited holds.",
+    description: "CancelFill gives businesses and customers separate portals for appointments and waitlists. When a booking is cancelled, the system offers the freed slot to the next eligible customer and advances the queue when an offer expires or is declined.",
+    technologies: ["FastAPI", "PostgreSQL", "React", "SQLAlchemy", "Pytest"],
+    evidence: "PostgreSQL concurrency tests cover simultaneous bookings, duplicate cancellations, and offer acceptance racing with expiry.",
+    github: "https://github.com/sanjayrk2007/CancelFill",
+    visual: "cancelfill",
     sections: [
       {
         label: "Problem",
-        heading: "The problem",
-        body: "Traditional tag and keyword matching fails on semantic nuance — for example, pairing an article about red foxes with a photo of a gray wolf because both share 'wildlife' tags. Editorial systems need visual understanding, vector similarity, and explicit safety filters before images are accepted.",
+        heading: "Filling cancelled appointments",
+        body: "A freed appointment can go unused while staff contact customers. Any automated replacement also has to handle concurrent requests for the same availability.",
       },
       {
         label: "Approach",
-        heading: "Approach",
-        body: "A structured four-phase pipeline: Gemini vision extracts structured metadata (entities, tone, subjects), captions and articles are converted into 768-dimensional normalized vectors, pgvector performs fast cosine similarity indexing, and an ordered four-rule MismatchGuard validates confidence, minimum similarity, category alignment, and conflicting attributes.",
+        heading: "Waitlist offers and expiry",
+        body: "Cancellation triggers an offer to the earliest eligible waitlist entry. A customer can confirm the offer before expiry. A declined or expired offer advances the queue.",
       },
       {
         label: "Decisions",
-        heading: "Engineering decisions",
-        body: "Pydantic v2 schemas enforce strict typing on vision outputs. ARQ and Redis handle background vector ingestion. A dedicated cost tracker monitors API token usage. A health endpoint performs live database checks, and a deterministic mock embedding adapter enables full offline testing and CI validation.",
-      },
-      {
-        label: "What broke",
-        heading: "What broke & edge cases",
-        body: "Initial testing showed pure vector similarity occasionally passed high-similarity scores for superficially related but factually conflicting images. Introducing the four-rule MismatchGuard filter before database commit resolved the false-positive acceptance issue.",
+        heading: "Protecting booking state",
+        body: "The allocation service uses explicit state transitions, transactional PostgreSQL row locks, and database constraints. A background job handles offer expiry.",
       },
       {
         label: "Evidence",
-        heading: "Evidence & fixture evaluation",
-        body: "The repository includes an evaluation fixture (5 posts, 14 distractors) reporting 100% top-1, top-3, and guard-rejection accuracy. The project documentation clearly distinguishes these deterministic fixture checks from real-world open-domain distribution claims.",
-      },
-      {
-        label: "What changed",
-        heading: "What changed & next steps",
-        body: "The test suite proved that deterministic rule-based guards provide an essential safety layer over probabilistic embeddings. Next work involves evaluating retrieval quality on uncurated, large-scale web image datasets with high noise levels.",
+        heading: "Testing contested bookings",
+        body: "The repository includes PostgreSQL tests for simultaneous bookings and cancellations, acceptance racing with expiry, and attempts to book a slot already held for a waitlisted customer.",
       },
     ],
   },
   {
-    slug: "concord",
+    slug: "morningdrop",
     number: "04",
-    title: "Concord",
-    category: "Full-stack workflow systems",
-    short: "Role-based approval routing with automatic threshold escalation and immutable audit trails.",
-    description: "Concord is an enterprise approval routing and immutable audit log platform for financial workflows. Requests over $50,000 automatically escalate to two sequential approvals, and every state change writes an append-only audit record.",
-    technologies: ["React", "FastAPI", "PostgreSQL", "Docker Compose", "GitHub Actions"],
-    evidence: "The repository shows a deployed frontend and API, automated two-approver escalation above $50,000, same-approver protection, append-only audit events, a live database health endpoint, and 13 passing CI unit tests.",
-    github: "https://github.com/sanjayrk2007/concord-approval-system",
-    visual: "concord",
+    title: "MorningDrop",
+    category: "AI workflow automation",
+    short: "A daily AI newsletter that curates RSS stories and turns them into category-specific email briefings.",
+    description: "MorningDrop uses LangGraph to collect, curate, and deduplicate stories, then generate and format an HTML briefing. It supports both a manual draft review and scheduled email delivery.",
+    technologies: ["Python", "LangGraph", "DeepEval", "SQLite", "GitHub Actions"],
+    evidence: "Ran daily for several months before delivery was paused due to API limits. The repository includes a DeepEval test for summary faithfulness and tone.",
+    github: "https://github.com/sanjayrk2007/MorningDrop",
+    visual: "morningdrop",
     sections: [
       {
         label: "Problem",
-        heading: "The problem",
-        body: "Financial approvals handled over ad-hoc communication channels lead to compliance gaps, unauthorized approvals, and un-auditable decision histories. Concord formalizes routing rules, threshold escalation, and non-repudiation.",
+        heading: "Making daily news easier to scan",
+        body: "Overlapping feeds can repeat the same story across categories. The briefing curates a smaller reading list and links readers back to the underlying reporting.",
       },
       {
         label: "Approach",
-        heading: "Approach",
-        body: "Role-based workflow routing with deterministic threshold rules: requests under $50,000 require single-level manager approval; requests above $50,000 automatically escalate to two sequential tiers. Sequence enforcement prevents Tier 2 approval until Tier 1 completes, and a same-approver guard prevents the same person from authorizing both stages.",
+        heading: "From RSS to a daily email",
+        body: "LangGraph stages ingest feeds, filter previously sent URLs, select stories, deduplicate similar titles, and generate category-specific summaries for an HTML email.",
       },
       {
         label: "Decisions",
-        heading: "Engineering decisions",
-        body: "Decoupled React frontend and FastAPI backend over PostgreSQL. Audit events are strictly append-only with no update or delete routes exposed. A live `/health` endpoint executes active database connectivity queries. The system runs via Docker Compose and runs Ruff linting plus 13 automated unit tests in GitHub Actions CI.",
-      },
-      {
-        label: "What broke",
-        heading: "The useful limitation",
-        body: "Authentication is intentionally simplified: user roles are simulated using an `X-User-Id` header, and an identity switcher bar in the frontend enables seamless demoing across roles. The repository explicitly notes this as a demo and testing aid rather than a production SSO implementation.",
+        heading: "Editorial review and scheduled delivery",
+        body: "The CLI can save a draft for human review before generating and delivering the newsletter. A separate scheduled workflow supports automated delivery.",
       },
       {
         label: "Evidence",
-        heading: "Evidence & operational status",
-        body: "The frontend, OpenAPI interactive documentation, and `/health` endpoint are live and testable. The GitHub Actions CI pipeline continuously validates test suites and linting on every commit.",
-      },
-      {
-        label: "What changed",
-        heading: "What changed & next steps",
-        body: "Separating workflow state logic from UI state made edge cases (e.g. concurrent approval attempts, double approvals) straightforward to test and enforce. Future improvements include integrating standard OIDC/OAuth2 authentication and configurable multi-condition escalation rules.",
+        heading: "Delivery history and evaluation",
+        body: "The newsletter ran daily for several months before it was paused due to API limits. A DeepEval case checks faithfulness and editorial tone on a mocked tech story.",
       },
     ],
   },
@@ -203,10 +173,10 @@ export const projects: Project[] = [
 
 export const otherWork = [
   {
-    title: "MorningDrop",
-    tag: "Agentic automation",
-    href: "https://github.com/sanjayrk2007/MorningDrop",
-    note: "LangGraph pipeline for news curation, fuzzy cross-deduplication, human-in-the-loop review, and scheduled delivery.",
+    title: "Concord",
+    tag: "Full-stack workflow systems",
+    href: "https://github.com/sanjayrk2007/concord-approval-system",
+    note: "Role-based approval routing with threshold escalation and an append-only audit log.",
   },
   {
     title: "ChurnShield AI",
